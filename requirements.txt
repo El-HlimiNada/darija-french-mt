@@ -1,0 +1,9 @@
+datasets
+pandas
+matplotlib
+transformers
+sentencepiece
+sacrebleu
+peft
+accelerate
+torch
