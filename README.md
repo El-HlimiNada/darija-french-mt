@@ -2,7 +2,7 @@
 
 Fine-tuning small open-source models to translate **Moroccan Darija (Arabic script) ⇄ French**, and comparing them with a large LLM (Gemini).
 
-> Status: 🚧 in progress (step 1/6 done)
+> Status: 🚧 in progress (step 2/6 ready to run)
 
 ## Why this project?
 
@@ -14,7 +14,7 @@ Fine-tuning small open-source models to translate **Moroccan Darija (Arabic scri
 | Step | What | Status |
 |---|---|---|
 | 1 | Data exploration, cleaning, train / valid / test split | ✅ `notebooks/01_data_exploration.ipynb` |
-| 2 | Baseline: NLLB-200 and Gemini **before** training (BLEU / chrF) | ⏳ |
+| 2 | Baseline: NLLB-200 and Gemini **before** training (BLEU / chrF) | 🟡 `notebooks/02_baseline.ipynb` (to run in Colab) |
 | 3 | Fine-tuning NLLB-200 (600M) | ⏳ |
 | 4 | Fine-tuning a small LLM (Qwen2.5-1.5B) with LoRA | ⏳ |
 | 5 | Evaluation and comparison table | ⏳ |
