@@ -50,8 +50,51 @@ export default function ({ parentElement, data, setTriggerValue }) {
       ui.slow = setTimeout(() => ui.show("Le traducteur se réveille. La première traduction peut prendre une minute.", "note"), 7000);
       ui.trigger("request", { id: ui.id, text, dir: ui.dir });
     };
+    // voice: the speech recognition of the browser writes the text, then we translate it
+    const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const mic = $(".tj-mic");
+    let ear = null;
+    const micLook = (on) => {
+      mic.classList.toggle("on", on); mic.setAttribute("aria-pressed", on);
+      mic.querySelector("span").textContent = on ? "Arrêter" : "Parler";
+      box.placeholder = on ? "Je t'écoute…" : HOLDER[ui.dir];
+    };
+    ui.stopMic = () => { if (ear) { const e = ear; ear = null; e.abort(); micLook(false); } };
+    const MIC_ERRORS = {
+      "not-allowed": "Le micro est bloqué. Autorise-le dans les réglages du navigateur, puis appuie sur Parler.",
+      "service-not-allowed": "Ce navigateur ne permet pas la dictée ici. Essaie avec Chrome.",
+      "language-not-supported": "Ce navigateur ne connaît pas l'arabe marocain. Essaie avec Chrome.",
+      "audio-capture": "Aucun micro trouvé sur cet appareil.",
+      "network": "La dictée a besoin d'Internet. Vérifie ta connexion.",
+      "no-speech": "Je n'ai rien entendu. Appuie sur Parler et rapproche-toi du micro.",
+    };
+    if (Speech) {
+      mic.hidden = false;
+      mic.onclick = () => {
+        if (ear) { ear.stop(); return; }              // finish and translate
+        box.value = ""; grow(); empty();
+        const me = ear = new Speech();
+        me.lang = ui.dir === "fr" ? "ar-MA" : "fr-FR";
+        me.interimResults = true; me.continuous = false; me.maxAlternatives = 1;
+        let problem = "";
+        me.onresult = (e) => {
+          if (ear !== me) return;
+          box.value = Array.from(e.results, (r) => r[0].transcript).join(" ").trim().slice(0, 400); grow();
+        };
+        me.onerror = (e) => { problem = e.error; };
+        me.onend = () => {
+          if (ear !== me) return;
+          ear = null; micLook(false);
+          if (box.value.trim()) ui.send();
+          else ui.show(MIC_ERRORS[problem] || MIC_ERRORS["no-speech"], "note");
+        };
+        micLook(true);
+        try { me.start(); } catch { ear = null; micLook(false); }
+      };
+    }
     ui.setDir = (dir) => {
       ui.dir = dir;
+      ui.stopMic();
       $(".tj-from").textContent = dir === "fr" ? "Darija" : "Français";
       $(".tj-to").textContent = dir === "fr" ? "Français" : "Darija";
       box.placeholder = HOLDER[dir]; box.lang = dir === "fr" ? "ary" : "fr";
@@ -85,13 +128,14 @@ export default function ({ parentElement, data, setTriggerValue }) {
     $(".tj-forget").onclick = () => { ui.recent = []; save(); drawRecent(); };
 
     box.addEventListener("input", () => {
+      ui.stopMic();
       grow(); clearTimeout(ui.timer);
       if (!box.value.trim()) return empty();
       ui.timer = setTimeout(ui.send, 1100);
     });
     box.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ui.send(); } });
     $(".tj-go").onclick = ui.send;
-    $(".tj-clear").onclick = () => { box.value = ""; grow(); empty(); box.focus(); };
+    $(".tj-clear").onclick = () => { ui.stopMic(); box.value = ""; grow(); empty(); box.focus(); };
     $(".tj-swap").onclick = (e) => {
       const text = $(".tj-actions").hidden ? "" : out.textContent.replaceAll("\u00a0", " ");
       e.currentTarget.classList.toggle("turn"); empty(); box.value = text;

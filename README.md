@@ -2,6 +2,8 @@
 
 Fine-tuning small open-source models to translate **Moroccan Darija (Arabic script) ⇄ French**, and comparing them with a large LLM (Gemini).
 
+🌍 **Web app:** [terjemli.streamlit.app](https://terjemli.streamlit.app) (Arabic script or Latin letters like `fin ghadi`)
+
 🤗 **Model:** [El-HlimiNada/nllb-darija-french](https://huggingface.co/El-HlimiNada/nllb-darija-french)
 
 ▶️ **Try it (free, no GPU needed):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/El-HlimiNada/darija-french-mt/blob/main/notebooks/06_demo.ipynb)
@@ -21,6 +23,15 @@ Fine-tuning small open-source models to translate **Moroccan Darija (Arabic scri
 | 4 | Fine-tuning a small LLM (Qwen2.5-1.5B) with LoRA | ✅ `notebooks/04_finetune_qwen_lora.ipynb` |
 | 5 | Evaluation and comparison table | ✅ `notebooks/05_comparison.ipynb` |
 | 6 | Publish the model + demo | ✅ [Hugging Face](https://huggingface.co/El-HlimiNada/nllb-darija-french) and `notebooks/06_demo.ipynb` |
+| 7 | Web app (Streamlit + custom interface, small int8 model) | ✅ `app/` |
+
+## The web app
+
+[Terjemli](https://terjemli.streamlit.app) uses our NLLB model, with three helpers around it (they are **not** used for the scores below):
+
+- **Latin letters**: `fin ghadi` is first turned into `فين غادي` with simple rules.
+- **Everyday expressions**: a short list (`app/phrases.py`) for expressions missing from the training data, like `توحشتك` = *tu me manques*.
+- **Voice**: the speech recognition of the browser writes the sentence, then the model translates it.
 
 ## Data
 

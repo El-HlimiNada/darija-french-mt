@@ -13,7 +13,7 @@
 .tj-logo { display:flex; align-items:center; gap:10px; font-weight:600; font-size:19px; }
 .tj-mark { width:34px; height:34px; border-radius:9px; background:var(--green); color:#fff; display:grid; place-items:center; font-size:19px; line-height:1; padding-bottom:4px; }
 .tj-nav nav { display:flex; gap:26px; color:var(--soft); }
-.tj-body { padding-block:44px 56px; }
+.tj-body { padding-block:44px 96px; }   /* room for the Streamlit badge */
 .tj .tj-title { font-size:32px; line-height:1.2; font-weight:600; }
 .tj .tj-sub { color:var(--soft); font-size:17px; margin:8px 0 26px; }
 .tj-panel { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 1px 2px #16232e0d, 0 18px 40px -22px #16232e38; }
@@ -40,6 +40,11 @@
 .tj-tools { margin-top:auto; padding-top:18px; display:flex; align-items:center; gap:6px; min-height:62px; color:var(--soft); }
 .tj .tj-go { background:var(--green); color:#fff; font-weight:600; border-radius:9px; padding:10px 20px; min-height:44px; margin-right:6px; }
 .tj .tj-go:hover { background:#00574a; }
+.tj .tj-mic { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 16px 0 12px; border:1px solid var(--line); border-radius:9px; font-weight:500; color:var(--ink); }
+.tj .tj-mic:hover { border-color:var(--green); color:var(--green); }
+.tj .tj-mic.on { background:#c62f3b; border-color:#c62f3b; color:#fff; }
+.tj .tj-mic.on svg { animation:tj-beat 1s ease-in-out infinite; }
+@keyframes tj-beat { 50% { transform:scale(1.22); } }
 .tj .tj-icon { width:44px; height:44px; border-radius:9px; display:grid; place-items:center; }
 .tj .tj-icon:hover { background:var(--hover); color:var(--ink); }
 .tj-actions { margin-inline-start:-12px; }
@@ -66,7 +71,7 @@
 .tj .tj-links a { color:var(--green); font-weight:500; margin-right:22px; }
 @media (max-width:760px) {
   .tj-in { padding-inline:16px; } .tj-nav .tj-in { height:58px; } .tj-nav nav { gap:18px; }
-  .tj-body { padding-block:24px 40px; }
+  .tj-body { padding-block:24px 96px; }
   .tj .tj-title { font-size:24px; } .tj .tj-sub { font-size:15px; margin:4px 0 18px; }
   .tj-bar { height:56px; } .tj-bar span { padding-inline:18px; } .tj .tj-to { text-align:right; }
   .tj-cols { grid-template-columns:1fr; min-height:0; }

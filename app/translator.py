@@ -4,6 +4,8 @@ import re
 import ctranslate2
 from tokenizers import Tokenizer
 
+from phrases import lookup
+
 DARIJA, FRENCH = "ary_Arab", "fra_Latn"
 
 # Arabizi (Darija in Latin letters) -> Arabic letters. Longest groups first.
@@ -51,7 +53,8 @@ COMMON = {
     "hta": "حتا", "7ta": "حتا", "bhal": "بحال", "b7al": "بحال", "mezyan": "مزيان", "mzyan": "مزيان", "mzn": "مزيان",
     "slm": "سلام", "hmd": "الحمد لله", "hamdollah": "الحمد لله", "nchallah": "إن شاء الله", "inchallah": "إن شاء الله",
     "lyoum": "ليوم", "tomobil": "طوموبيل", "tonobil": "طوموبيل", "tri9": "طريق", "kho": "خويا", "khti": "ختي",
-    "db": "دابا", "bzf": "بزاف", "wlh": "والله", "allah": "الله", "ana": "أنا",
+    "db": "دابا", "hchouma": "حشومة", "7chouma": "حشومة", "bsa7tek": "بصحتك", "bsehtek": "بصحتك", "bsahtek": "بصحتك",
+    "labas": "لاباس", "3yana": "عيانة", "yallah": "يالاه", "yalah": "يالاه", "fink": "فينك", "mabrouk": "مبروك", "bzf": "بزاف", "wlh": "والله", "allah": "الله", "ana": "أنا",
 }
 
 
@@ -79,6 +82,14 @@ class DarijaTranslator:
         text, read_as = text.strip(), ""
         if to_french and is_arabizi(text):
             text = read_as = to_arabic(text)
+        known = lookup(text, to_french)
+        if known:
+            return known, read_as
+        call = re.match(r"توحشتك( بزاف)? (?:أ|ا|يا) (.+)", text)      # "توحشتك أ ماما" -> "Tu me manques, maman"
+        if to_french and call:
+            name = self.translate(call[2])[0]
+            return f"Tu me manques{' beaucoup' if call[1] else ''}, {name[:1].lower() + name[1:]}", read_as
+        text = re.sub(r"(?<!\w)(?:ال|ل)?بيسي(?!\w)", "لپيسي", text)             # PC
         text = text.replace("؟", "?").replace("،", ",")
         # the model was trained on short sentences: translate one sentence at a time
         parts = [p for p in re.split(r"(?<=[.!?])\s+|\n+", text) if re.search(r"\w", p)]
