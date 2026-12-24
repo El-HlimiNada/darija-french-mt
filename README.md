@@ -2,7 +2,7 @@
 
 Fine-tuning small open-source models to translate **Moroccan Darija (Arabic script) ⇄ French**, and comparing them with a large LLM (Gemini).
 
-> Status: 🚧 in progress (step 4/6 done)
+> Status: 🚧 in progress (step 5/6 done)
 
 ## Why this project?
 
@@ -17,7 +17,7 @@ Fine-tuning small open-source models to translate **Moroccan Darija (Arabic scri
 | 2 | Baseline: NLLB-200 and Gemini **before** training (BLEU / chrF) | ✅ `notebooks/02_baseline.ipynb` |
 | 3 | Fine-tuning NLLB-200 (600M) | ✅ `notebooks/03_finetune_nllb.ipynb` |
 | 4 | Fine-tuning a small LLM (Qwen2.5-1.5B) with LoRA | ✅ `notebooks/04_finetune_qwen_lora.ipynb` |
-| 5 | Evaluation and comparison table | ⏳ |
+| 5 | Evaluation and comparison table | ✅ `notebooks/05_comparison.ipynb` |
 | 6 | Publish the model + demo on Hugging Face | ⏳ |
 
 ## Data
@@ -36,7 +36,9 @@ The splits are in `data/` (fixed random seed = 42).
 
 Before training, 255 train rows that share a sentence with valid or test (same Darija or same French, ignoring punctuation) are also removed, so the model never sees a test answer. This leaves **8,040** training pairs.
 
-## Results so far
+## Results
+
+![Comparison of the models](results/comparison.png)
 
 Test set (1,000 sentences), normalized text:
 
@@ -53,7 +55,15 @@ Test set (1,000 sentences), normalized text:
 | Gemini 3.5 Flash-Lite (no training) | Darija → French | **36.5** | **59.7** |
 | Gemini 3.5 Flash-Lite (no training) | French → Darija | 4.0 | 27.2 |
 
-After fine-tuning on a free T4 GPU, both small models beat Gemini towards Darija, but Gemini is still better towards French. NLLB, built for translation, stays ahead of Qwen, a general chat model. For Qwen we kept epoch 2: at epoch 3 the valid loss went up again (overfitting). Part of the gain towards Darija probably comes from learning the spelling style of this dataset.
+**What we learned**
+
+- **Towards Darija**, both small models score higher than Gemini after fine-tuning on a free T4 GPU.
+- **Towards French**, Gemini is still the best.
+- NLLB, built for translation, stays ahead of Qwen, a general chat model. For Qwen we kept epoch 2: at epoch 3 the valid loss went up again (overfitting).
+
+**Is the comparison with Gemini fair?** Gemini wrote 150 of its 1,000 Darija answers in Latin letters, although the prompt asked for Arabic script, and these get a score close to 0. On the other 850 sentences, chrF towards Darija is **36.9** for NLLB, **34.7** for Qwen and **32.0** for Gemini: we are still ahead, but by less than in the table. Our models also learned the spelling style of this dataset, which Gemini could not.
+
+**Weak points:** Darija expressions, rare words and long sentences (examples in notebook 05).
 
 BLEU is low towards Darija partly because Darija has no standard spelling: a correct translation can be written in several ways. chrF is more tolerant.
 
