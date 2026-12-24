@@ -1,0 +1,5 @@
+model,direction,BLEU,chrF
+NLLB-200 600M (no training),darija -> french,12.9,34.9
+NLLB-200 600M (no training),french -> darija,1.4,23.4
+Gemini (no training),darija -> french,36.5,59.7
+Gemini (no training),french -> darija,4.0,27.2
