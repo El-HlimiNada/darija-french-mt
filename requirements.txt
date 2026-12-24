@@ -7,3 +7,4 @@ sacrebleu
 peft
 accelerate
 torch
+gradio

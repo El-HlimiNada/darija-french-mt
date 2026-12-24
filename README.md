@@ -2,7 +2,9 @@
 
 Fine-tuning small open-source models to translate **Moroccan Darija (Arabic script) ⇄ French**, and comparing them with a large LLM (Gemini).
 
-> Status: 🚧 in progress (step 5/6 done)
+🤗 **Model:** [El-HlimiNada/nllb-darija-french](https://huggingface.co/El-HlimiNada/nllb-darija-french)
+
+▶️ **Try it (free, no GPU needed):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/El-HlimiNada/darija-french-mt/blob/main/notebooks/06_demo.ipynb)
 
 ## Why this project?
 
@@ -18,7 +20,7 @@ Fine-tuning small open-source models to translate **Moroccan Darija (Arabic scri
 | 3 | Fine-tuning NLLB-200 (600M) | ✅ `notebooks/03_finetune_nllb.ipynb` |
 | 4 | Fine-tuning a small LLM (Qwen2.5-1.5B) with LoRA | ✅ `notebooks/04_finetune_qwen_lora.ipynb` |
 | 5 | Evaluation and comparison table | ✅ `notebooks/05_comparison.ipynb` |
-| 6 | Publish the model + demo on Hugging Face | ⏳ |
+| 6 | Publish the model + demo | ✅ [Hugging Face](https://huggingface.co/El-HlimiNada/nllb-darija-french) and `notebooks/06_demo.ipynb` |
 
 ## Data
 
