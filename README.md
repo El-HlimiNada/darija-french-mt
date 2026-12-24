@@ -2,7 +2,7 @@
 
 Fine-tuning small open-source models to translate **Moroccan Darija (Arabic script) ⇄ French**, and comparing them with a large LLM (Gemini).
 
-> Status: 🚧 in progress (step 3/6 done)
+> Status: 🚧 in progress (step 4/6 done)
 
 ## Why this project?
 
@@ -16,7 +16,7 @@ Fine-tuning small open-source models to translate **Moroccan Darija (Arabic scri
 | 1 | Data exploration, cleaning, train / valid / test split | ✅ `notebooks/01_data_exploration.ipynb` |
 | 2 | Baseline: NLLB-200 and Gemini **before** training (BLEU / chrF) | ✅ `notebooks/02_baseline.ipynb` |
 | 3 | Fine-tuning NLLB-200 (600M) | ✅ `notebooks/03_finetune_nllb.ipynb` |
-| 4 | Fine-tuning a small LLM (Qwen2.5-1.5B) with LoRA | ⏳ |
+| 4 | Fine-tuning a small LLM (Qwen2.5-1.5B) with LoRA | ✅ `notebooks/04_finetune_qwen_lora.ipynb` |
 | 5 | Evaluation and comparison table | ⏳ |
 | 6 | Publish the model + demo on Hugging Face | ⏳ |
 
@@ -46,10 +46,14 @@ Test set (1,000 sentences), normalized text:
 | NLLB-200 600M (no training) | French → Darija | 1.4 | 23.4 |
 | **NLLB-200 600M (fine-tuned)** | Darija → French | 31.7 | 51.0 |
 | **NLLB-200 600M (fine-tuned)** | French → Darija | **9.7** | **37.0** |
+| Qwen2.5-1.5B (no training) | Darija → French | 2.5 | 19.4 |
+| Qwen2.5-1.5B (no training) | French → Darija | 0.6 | 12.3 |
+| **Qwen2.5-1.5B (LoRA)** | Darija → French | 23.9 | 44.5 |
+| **Qwen2.5-1.5B (LoRA)** | French → Darija | 8.5 | 34.8 |
 | Gemini 3.5 Flash-Lite (no training) | Darija → French | **36.5** | **59.7** |
 | Gemini 3.5 Flash-Lite (no training) | French → Darija | 4.0 | 27.2 |
 
-After fine-tuning (3 epochs on a free T4 GPU), our small model beats Gemini towards Darija, but Gemini is still better towards French. Part of the gain towards Darija probably comes from learning the spelling style of this dataset.
+After fine-tuning on a free T4 GPU, both small models beat Gemini towards Darija, but Gemini is still better towards French. NLLB, built for translation, stays ahead of Qwen, a general chat model. For Qwen we kept epoch 2: at epoch 3 the valid loss went up again (overfitting). Part of the gain towards Darija probably comes from learning the spelling style of this dataset.
 
 BLEU is low towards Darija partly because Darija has no standard spelling: a correct translation can be written in several ways. chrF is more tolerant.
 

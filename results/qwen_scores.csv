@@ -1,0 +1,5 @@
+model,direction,BLEU,chrF
+Qwen2.5-1.5B (no training),darija -> french,2.5,19.4
+Qwen2.5-1.5B (no training),french -> darija,0.6,12.3
+Qwen2.5-1.5B (LoRA),darija -> french,23.9,44.5
+Qwen2.5-1.5B (LoRA),french -> darija,8.5,34.8
