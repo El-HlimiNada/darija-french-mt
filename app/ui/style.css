@@ -51,6 +51,18 @@
 .tj-icon span { display:grid; } .tj .tj-c2 { display:none; color:var(--green); }
 .tj .tj-copy.ok .tj-c1 { display:none; } .tj .tj-copy.ok .tj-c2 { display:grid; }
 .tj-said { font-size:14px; margin-left:6px; }
+.tj .tj-wrong { margin-left:auto; min-height:44px; padding:0 4px; text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line); }
+.tj .tj-wrong:hover { color:var(--ink); text-decoration-color:currentColor; }
+.tj .tj-fix { margin-top:10px; padding-top:16px; border-top:1px solid var(--line); }
+.tj .tj-fix label { font-weight:600; display:block; margin-bottom:8px; }
+.tj .tj-fix textarea { font-size:18px; line-height:1.5; background:var(--card); border:1px solid #b9c4cd; border-radius:9px; padding:10px 12px; overflow:auto; }
+.tj .tj-fix textarea:focus { border-color:var(--green); box-shadow:0 0 0 1px var(--green); }
+.tj .tj-fix p { font-size:14px; color:var(--soft); margin:8px 0 14px; }
+.tj-fixrow { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+.tj .tj-cancel { min-height:44px; padding:0 12px; color:var(--soft); }
+.tj .tj-go[disabled] { opacity:.55; cursor:progress; }
+.tj .tj-thanks { color:var(--green); font-weight:500; padding:10px 0 6px; }
+.tj .tj-thanks.bad { color:#a3262f; }
 .tj-count { margin-left:auto; font-size:13px; font-variant-numeric:tabular-nums; }
 .tj-try { display:flex; gap:12px; align-items:baseline; margin-top:22px; color:var(--soft); }
 .tj-examples { display:flex; flex-wrap:wrap; gap:10px; }

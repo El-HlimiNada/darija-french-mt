@@ -27,11 +27,12 @@ Fine-tuning small open-source models to translate **Moroccan Darija (Arabic scri
 
 ## The web app
 
-[Terjemli](https://terjemli.streamlit.app) uses our NLLB model, with three helpers around it (they are **not** used for the scores below):
+[Terjemli](https://terjemli.streamlit.app) uses our NLLB model, with four helpers around it (they are **not** used for the scores below):
 
 - **Latin letters**: `fin ghadi` is first turned into `فين غادي` with simple rules.
 - **Everyday expressions**: a short list (`app/phrases.py`) for expressions missing from the training data, like `توحشتك` = *tu me manques*.
 - **Voice**: the speech recognition of the browser writes the sentence, then the model translates it.
+- **Corrections**: a visitor can send a better translation. Only what they choose to send is saved, in a private dataset, and it is checked by hand before any training.
 
 ## Data
 

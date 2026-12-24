@@ -17,6 +17,33 @@ export default function ({ parentElement, data, setTriggerValue }) {
     const box = $("textarea"), out = $(".tj-result");
     const hasArabic = (t) => /[\u0600-\u06FF]/.test(t);
 
+    // correction form
+    const fix = $(".tj-fix"), better = $("#tj-better");
+    const fixOpen = (open) => {
+      fix.hidden = !open; $(".tj-wrong").setAttribute("aria-expanded", open);
+      fix.querySelector(".tj-go").disabled = false;
+    };
+    $(".tj-wrong").onclick = () => {
+      const open = fix.hidden; fixOpen(open); $(".tj-thanks").hidden = true;
+      if (open) { better.value = out.textContent.replaceAll("\u00a0", " "); better.dir = hasArabic(better.value) ? "rtl" : "ltr"; better.focus(); better.select(); }
+    };
+    $(".tj-cancel").onclick = () => fixOpen(false);
+    better.addEventListener("keydown", (e) => e.stopPropagation());
+    better.addEventListener("input", () => { better.dir = hasArabic(better.value) ? "rtl" : "ltr"; });
+    ui.thank = (text, bad) => { const t = $(".tj-thanks"); t.textContent = text; t.classList.toggle("bad", !!bad); t.hidden = false; };
+    fix.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const output = out.textContent.replaceAll("\u00a0", " "), correction = better.value.trim();
+      if (!correction || correction === output) { ui.thank("Change la traduction avant de l'envoyer.", true); better.focus(); return; }
+      ui.fixing = ++ui.id; $(".tj-thanks").hidden = true; fix.querySelector(".tj-go").disabled = true;
+      ui.trigger("correction", { id: ui.fixing, source: ui.asked, output, correction, dir: ui.dir });
+    });
+    ui.fixed = (ok) => {
+      ui.fixing = 0; fixOpen(!ok);
+      if (ok) { $(".tj-wrong").hidden = true; ui.thank("Merci ! Ta correction est enregistrée."); }
+      else ui.thank("La correction n'est pas partie. Essaie encore dans un moment.", true);
+    };
+
     const grow = () => {
       const t = box.value;
       box.dir = hasArabic(t) ? "rtl" : "ltr";
@@ -33,6 +60,7 @@ export default function ({ parentElement, data, setTriggerValue }) {
       $(".tj-actions").hidden = !text || !!kind;
       $(".tj-say").hidden = ui.dir !== "fr" || !("speechSynthesis" in window);
       $(".tj-said").textContent = "";
+      fixOpen(false); $(".tj-thanks").hidden = true; $(".tj-wrong").hidden = !ui.canFix;
     };
     ui.read = (t) => { $(".tj-read").hidden = !t; $(".tj-read").textContent = (t || "").replaceAll("?", "؟"); };
     ui.done = () => { ui.waiting = 0; clearTimeout(ui.slow); out.classList.remove("busy"); };
@@ -164,6 +192,10 @@ export default function ({ parentElement, data, setTriggerValue }) {
   }
 
   ui.trigger = setTriggerValue;
+  const { answer, saved, corrections } = data || {};
+  ui.canFix = !!corrections;
+  if (saved && saved.id && saved.id === ui.fixing) ui.fixed(saved.ok);
+  data = answer;
   if (data && data.id && data.id === ui.waiting) {
     ui.done(); ui.read(data.read_as);
     if (data.error) { ui.last = ""; ui.show("La traduction n'est pas arrivée. Appuie encore sur Traduire.", "note"); }

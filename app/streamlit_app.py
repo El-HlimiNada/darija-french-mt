@@ -6,6 +6,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from corrections import CorrectionStore, make_record
 from translator import DarijaTranslator
 
 MODEL_REPO = "El-HlimiNada/nllb-darija-french-ct2"   # small int8 version of our model
@@ -26,6 +27,16 @@ def start_translator():
 
     worker = ThreadPoolExecutor(max_workers=1)   # one translation at a time: small free server
     return worker, worker.submit(load)
+
+
+@st.cache_resource(show_spinner=False)
+def correction_store():
+    """The dataset name and its token are in the Streamlit secrets, never in the code."""
+    try:
+        secrets = st.secrets.get("corrections", {})
+    except Exception:                 # no secrets file (local run)
+        secrets = {}
+    return CorrectionStore(secrets.get("repo", ""), secrets.get("token", "")), ThreadPoolExecutor(max_workers=1)
 
 
 @st.cache_data(show_spinner=False, max_entries=500)
@@ -62,6 +73,24 @@ def on_request():
     st.session_state.answer = answer
 
 
+def on_correction():
+    sent = st.session_state.app.correction
+    if not sent:
+        return
+    done = False
+    count = st.session_state.get("corrections_sent", 0)
+    record = make_record(sent.get("source"), sent.get("output"), sent.get("correction"), sent.get("dir") == "fr")
+    if record and count < 30:         # a visitor cannot fill the dataset alone
+        store, worker = correction_store()
+        try:
+            worker.submit(store.save, record).result(timeout=30)
+            st.session_state.corrections_sent = count + 1
+            done = True
+        except Exception as error:
+            print("correction not saved:", type(error).__name__)
+    st.session_state.saved = {"id": sent.get("id"), "ok": done}
+
+
 start_translator()
 st.html(styles())
 page = st.components.v2.component(
@@ -71,4 +100,7 @@ page = st.components.v2.component(
     js=(UI / "page.js").read_text("utf-8"),
     isolate_styles=False,
 )
-page(key="app", data=st.session_state.get("answer"), on_request_change=on_request)
+page(key="app",
+     data={"answer": st.session_state.get("answer"), "saved": st.session_state.get("saved"),
+           "corrections": correction_store()[0].ready},
+     on_request_change=on_request, on_correction_change=on_correction)
