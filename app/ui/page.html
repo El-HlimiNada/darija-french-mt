@@ -1,0 +1,50 @@
+<main class="tj" lang="fr">
+  <header class="tj-nav"><div class="tj-in">
+    <div class="tj-logo"><span class="tj-mark" lang="ar">ت</span>Terjemli</div>
+    <nav><a href="#tj-about" class="tj-toabout">Le projet</a><a href="https://github.com/El-HlimiNada/darija-french-mt" target="_blank" rel="noopener">GitHub</a></nav>
+  </div></header>
+  <div class="tj-in tj-body">
+    <h1 class="tj-title">Traducteur darija français</h1>
+    <p class="tj-sub">Écris en lettres arabes ou comme dans tes messages.</p>
+    <div class="tj-panel">
+      <div class="tj-bar">
+        <span class="tj-from">Darija</span>
+        <button class="tj-swap" type="button" aria-label="Changer de sens" title="Changer de sens"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /> </svg></button>
+        <span class="tj-to">Français</span>
+      </div>
+      <div class="tj-cols">
+        <section class="tj-src">
+          <textarea aria-label="Texte à traduire" maxlength="400" rows="1" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+          <p class="tj-read" lang="ar" dir="rtl" title="Voici comment ton texte a été lu" hidden></p>
+          <div class="tj-tools">
+            <button class="tj-go" type="button">Traduire</button>
+            <button class="tj-icon tj-clear" type="button" aria-label="Effacer" title="Effacer" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+            <span class="tj-count">0 / 400</span>
+          </div>
+        </section>
+        <section class="tj-dst">
+          <p class="tj-result" aria-live="polite"></p>
+          <div class="tj-wait" hidden><i></i><i></i></div>
+          <div class="tj-tools tj-actions" hidden>
+            <button class="tj-icon tj-say" type="button" aria-label="Écouter" title="Écouter"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></button>
+            <button class="tj-icon tj-copy" type="button" aria-label="Copier" title="Copier"><span class="tj-c1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg></span><span class="tj-c2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg></span></button>
+            <button class="tj-icon tj-share" type="button" aria-label="Partager" title="Partager"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /> </svg></button>
+            <span class="tj-said" role="status"></span>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="tj-try"><span>Exemples</span><div class="tj-examples"></div></div>
+    <section class="tj-recent" hidden>
+      <div class="tj-rhead"><h2>Traductions récentes</h2><button class="tj-forget" type="button">Tout effacer</button></div>
+      <ul></ul>
+    </section>
+    <section class="tj-about" id="tj-about">
+      <div><h2>Un modèle entraîné pour la darija</h2>
+      <p>Terjemli a appris avec 8 040 phrases en darija et leur traduction en français. Il peut se tromper, surtout avec les expressions et les phrases longues.</p></div>
+      <div><h2>Créé par Nada El Hlimi</h2>
+      <p>Étudiante en Master WISD à Fès. Le modèle et le code sont publics.</p>
+      <p class="tj-links"><a href="https://huggingface.co/El-HlimiNada/nllb-darija-french" target="_blank" rel="noopener">Voir le modèle</a><a href="https://github.com/El-HlimiNada/darija-french-mt" target="_blank" rel="noopener">Voir le code</a></p></div>
+    </section>
+  </div>
+</main>

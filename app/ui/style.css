@@ -1,0 +1,80 @@
+.tj { --ink:#16232e; --soft:#51616e; --line:#dbe2e8; --page:#f5f7f9; --green:#006b5b; --mint:#e5f3f0; --card:#fff; --out:#fafcfc; --hover:#eef2f5;
+  font:400 15px/1.55 "Terjemli Plex",system-ui,sans-serif; color:var(--ink); background:var(--page); min-height:100dvh; }
+.tj *, .tj *::before { box-sizing:border-box; }
+.tj [hidden] { display:none !important; }
+.tj p, .tj h1, .tj h2, .tj ul { margin:0; padding:0; font-family:inherit; color:inherit; letter-spacing:0; }
+.tj button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+.tj a { color:inherit; text-decoration:none; }
+.tj a:hover { text-decoration:underline; text-underline-offset:4px; }
+.tj :is(a,button):focus-visible { outline:2px solid var(--green); outline-offset:3px; border-radius:6px; }
+.tj-in { width:100%; max-width:1180px; margin:0 auto; padding-inline:24px; }
+.tj-nav { background:var(--card); border-bottom:1px solid var(--line); }
+.tj-nav .tj-in { height:64px; display:flex; align-items:center; justify-content:space-between; }
+.tj-logo { display:flex; align-items:center; gap:10px; font-weight:600; font-size:19px; }
+.tj-mark { width:34px; height:34px; border-radius:9px; background:var(--green); color:#fff; display:grid; place-items:center; font-size:19px; line-height:1; padding-bottom:4px; }
+.tj-nav nav { display:flex; gap:26px; color:var(--soft); }
+.tj-body { padding-block:44px 56px; }
+.tj .tj-title { font-size:32px; line-height:1.2; font-weight:600; }
+.tj .tj-sub { color:var(--soft); font-size:17px; margin:8px 0 26px; }
+.tj-panel { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 1px 2px #16232e0d, 0 18px 40px -22px #16232e38; }
+.tj-bar { position:relative; display:grid; grid-template-columns:1fr 1fr; align-items:center; height:60px; border-bottom:1px solid var(--line); font-weight:600; font-size:16px; }
+.tj-bar span { padding-inline:26px; }
+.tj .tj-to { padding-inline-start:42px; }
+.tj .tj-swap { position:absolute; left:50%; top:50%; margin:-21px 0 0 -21px; width:42px; height:42px; border-radius:10px; background:var(--mint); color:var(--green); display:grid; place-items:center; transition:transform .25s ease, background .15s; }
+.tj .tj-swap:hover { background:#d2eae5; }
+.tj .tj-swap.turn { transform:rotate(180deg); }
+.tj-cols { display:grid; grid-template-columns:1fr 1fr; min-height:300px; }
+.tj-src, .tj-dst { padding:24px 26px 16px; display:flex; flex-direction:column; min-width:0; }
+.tj-dst { border-left:1px solid var(--line); background:var(--out); padding-inline-start:42px; }
+.tj-src:focus-within { box-shadow:inset 0 -2px 0 var(--green); }
+.tj textarea { width:100%; border:0; padding:0; background:transparent; resize:none; outline:0; color:var(--ink); caret-color:var(--green); font:400 25px/1.45 "Terjemli Plex",system-ui,sans-serif; overflow:hidden; }
+.tj textarea::placeholder { color:#6b7a86; opacity:1; }
+.tj .tj-read { color:var(--green); font-size:18px; margin-top:8px; align-self:flex-start; }
+.tj .tj-result { font-size:25px; line-height:1.45; overflow-wrap:anywhere; text-wrap:pretty; }
+.tj .tj-result.long { font-size:20px; line-height:1.55; }
+.tj .tj-result.note { font-size:17px; line-height:1.55; color:var(--soft); }
+.tj .tj-result.busy { opacity:.45; }
+.tj-wait i { display:block; height:16px; border-radius:6px; margin:10px 0; width:72%; background:linear-gradient(90deg,#e6ecef 25%,#f4f7f8 50%,#e6ecef 75%) 0 0/300% 100%; animation:tj-load 1.3s linear infinite; }
+.tj-wait i + i { width:44%; }
+@keyframes tj-load { from { background-position:150% 0; } to { background-position:0 0; } }
+.tj-tools { margin-top:auto; padding-top:18px; display:flex; align-items:center; gap:6px; min-height:62px; color:var(--soft); }
+.tj .tj-go { background:var(--green); color:#fff; font-weight:600; border-radius:9px; padding:10px 20px; min-height:44px; margin-right:6px; }
+.tj .tj-go:hover { background:#00574a; }
+.tj .tj-icon { width:44px; height:44px; border-radius:9px; display:grid; place-items:center; }
+.tj .tj-icon:hover { background:var(--hover); color:var(--ink); }
+.tj-actions { margin-inline-start:-12px; }
+.tj-icon span { display:grid; } .tj .tj-c2 { display:none; color:var(--green); }
+.tj .tj-copy.ok .tj-c1 { display:none; } .tj .tj-copy.ok .tj-c2 { display:grid; }
+.tj-said { font-size:14px; margin-left:6px; }
+.tj-count { margin-left:auto; font-size:13px; font-variant-numeric:tabular-nums; }
+.tj-try { display:flex; gap:12px; align-items:baseline; margin-top:22px; color:var(--soft); }
+.tj-examples { display:flex; flex-wrap:wrap; gap:10px; }
+.tj .tj-examples button { background:var(--card); border:1px solid var(--line); border-radius:9px; padding:9px 14px; color:var(--ink); min-height:42px; }
+.tj .tj-examples button:hover { border-color:var(--green); color:var(--green); }
+.tj .tj-recent { margin-top:44px; }
+.tj h2 { font-size:18px; line-height:1.35; font-weight:600; }
+.tj-rhead { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+.tj .tj-forget { color:var(--soft); padding:6px 0; }
+.tj .tj-forget:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+.tj-recent ul { list-style:none; border-top:1px solid var(--line); }
+.tj .tj-recent li { margin:0; border-bottom:1px solid var(--line); }
+.tj .tj-recent li button { width:100%; display:grid; grid-template-columns:1fr 1fr; gap:4px 42px; text-align:left; padding:14px 4px; font-size:16px; }
+.tj .tj-recent li button:hover { background:var(--hover); }
+.tj .tj-recent li bdi { overflow-wrap:anywhere; } .tj .tj-recent li bdi:first-child { color:var(--soft); }
+.tj .tj-about { margin-top:56px; padding-top:32px; border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1fr; gap:28px 42px; }
+.tj .tj-about p { color:var(--soft); margin-top:8px; max-width:56ch; }
+.tj .tj-links a { color:var(--green); font-weight:500; margin-right:22px; }
+@media (max-width:760px) {
+  .tj-in { padding-inline:16px; } .tj-nav .tj-in { height:58px; } .tj-nav nav { gap:18px; }
+  .tj-body { padding-block:24px 40px; }
+  .tj .tj-title { font-size:24px; } .tj .tj-sub { font-size:15px; margin:4px 0 18px; }
+  .tj-bar { height:56px; } .tj-bar span { padding-inline:18px; } .tj .tj-to { text-align:right; }
+  .tj-cols { grid-template-columns:1fr; min-height:0; }
+  .tj-src, .tj-dst { padding:18px 18px 10px; min-height:186px; }
+  .tj-dst { border-left:0; border-top:1px solid var(--line); }
+  .tj textarea, .tj .tj-result { font-size:22px; }
+  .tj-try { display:block; } .tj-examples { margin-top:8px; }
+  .tj .tj-about, .tj .tj-recent li button { grid-template-columns:1fr; }
+  .tj .tj-recent { margin-top:34px; } .tj .tj-about { margin-top:40px; }
+}
+@media (prefers-reduced-motion:reduce) { .tj * { transition:none !important; animation:none !important; } }
